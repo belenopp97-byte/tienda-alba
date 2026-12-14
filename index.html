@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alba tienda de ropa</title>
+  <meta name="claude:search" content="Tienda online de ropa de mujer llamada Alba, hecha como proyecto de portafolio. Tiene portada ilustrada con un perchero de prendas, catálogo filtrable por categoría, ficha de producto con selección de talle, carrito lateral y suscripción al boletín. Colores pastel rosa, celeste y lila; parece un e-commerce de moda.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="nav">
+    <a class="logo" href="#inicio">alba</a>
+    <nav class="links" aria-label="Principal">
+      <a href="#catalogo">Colección</a>
+      <a href="#nosotras">Nosotras</a>
+      <a href="#boletin">Novedades</a>
+    </nav>
+    <button class="cart-btn" id="cartOpen" aria-label="Abrir carrito">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+      <span>Carrito</span>
+      <b id="cartCount">0</b>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero band" id="inicio">
+      <div class="hero-text">
+        <p class="kicker">Colección primavera–verano 26/27</p>
+        <h1>Ropa liviana para los días largos de verano</h1>
+        <p class="lead">Prendas frescas de lino y algodón orgánico, hechas en talleres chicos y pensadas para que las uses muchos veranos, no una sola temporada.</p>
+        <div class="hero-cta">
+          <a class="btn" href="#catalogo">Ver la colección</a>
+          <a class="btn ghost" href="#nosotras">Cómo trabajamos</a>
+        </div>
+      </div>
+      <div class="hero-art" id="heroArt" aria-label="Perchero con un kimono, un vestido, una blusa y una pollera"></div>
+    </section>
+
+    <section class="perks band" aria-label="Ventajas">
+      <div><b>Envío gratis</b><span>en compras desde $80.000</span></div>
+      <div><b>3 cuotas sin interés</b><span>con todas las tarjetas</span></div>
+      <div><b>Talles XS a XL</b><span>con guía de medidas en cada prenda</span></div>
+    </section>
+
+    <section class="catalog band" id="catalogo">
+      <div class="catalog-head">
+        <h2>La colección</h2>
+        <div class="filters scroll" id="filters" role="tablist" aria-label="Filtrar por categoría"></div>
+      </div>
+      <div class="grid" id="grid"></div>
+      <p class="note">Productos y precios de ejemplo: es una tienda de demostración.</p>
+    </section>
+
+    <section class="about band" id="nosotras">
+      <div class="about-art" id="aboutArt" aria-hidden="true"></div>
+      <div class="about-text">
+        <h2>Menos prendas, mejor hechas</h2>
+        <p>Diseñamos dos colecciones al año. Cada pieza pasa por tres pruebas de calce antes de producirse, y solo fabricamos lo que creemos que vas a usar de verdad.</p>
+        <ol class="steps">
+          <li><b>Diseño</b><span>Bocetos y patronaje propio</span></li>
+          <li><b>Tela</b><span>Fibras naturales certificadas</span></li>
+          <li><b>Taller</b><span>Tiradas cortas, sin excedentes</span></li>
+          <li><b>Tu casa</b><span>Empaque compostable</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="newsletter band" id="boletin">
+      <div>
+        <h2>Enterate primero de cada colección</h2>
+        <p>Un mail por mes, sin spam. Te avisamos de lanzamientos y reposiciones.</p>
+      </div>
+      <form id="newsForm" class="news-form">
+        <label for="newsEmail" class="sr">Tu correo</label>
+        <input id="newsEmail" type="email" required placeholder="tu@correo.com" autocomplete="email">
+        <button class="btn" type="submit">Suscribirme</button>
+        <p class="news-msg" id="newsMsg" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer band">
+    <a class="logo" href="#inicio">alba</a>
+    <div class="foot-cols">
+      <div><b>Tienda</b><a href="#catalogo">Colección</a><a href="#catalogo">Novedades</a><a href="#catalogo">Rebajas</a></div>
+      <div><b>Ayuda</b><a href="#inicio">Envíos y cuotas</a><a href="#inicio">Devoluciones</a><a href="#inicio">Guía de talles</a></div>
+      <div><b>Marca</b><a href="#nosotras">Nosotras</a><a href="#boletin">Boletín</a></div>
+    </div>
+    <p class="small">Proyecto de portafolio · tienda ficticia, no se procesan pagos.</p>
+  </footer>
+
+  <!-- Ficha de producto -->
+  <dialog id="product" class="product">
+    <button class="close" id="productClose" aria-label="Cerrar">×</button>
+    <div class="product-art" id="productArt"></div>
+    <div class="product-info">
+      <p class="kicker" id="productCat"></p>
+      <h3 id="productName"></h3>
+      <p class="price" id="productPrice"></p>
+      <p class="cuotas" id="productCuotas"></p>
+      <p id="productDesc"></p>
+      <p class="label">Talle</p>
+      <div class="sizes" id="sizes"></div>
+      <button class="btn full" id="addToCart">Agregar al carrito</button>
+    </div>
+  </dialog>
+
+  <!-- Carrito -->
+  <div class="scrim" id="scrim" hidden></div>
+  <aside class="drawer" id="drawer" aria-label="Tu carrito" aria-hidden="true">
+    <div class="drawer-head">
+      <h3>Tu carrito</h3>
+      <button class="close" id="cartClose" aria-label="Cerrar carrito">×</button>
+    </div>
+    <ul class="cart-list" id="cartList"></ul>
+    <div class="drawer-foot">
+      <p class="ship" id="shipMsg"></p>
+      <div class="bar"><i id="shipBar"></i></div>
+      <p class="total"><span>Total</span><b id="cartTotal">$0</b></p>
+      <button class="btn full" id="checkout">Finalizar compra</button>
+      <p class="small" id="checkoutMsg" role="status"></p>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
